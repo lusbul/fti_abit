@@ -1,34 +1,16 @@
-const form = "https://docs.google.com/forms/d/e/1FAIpQLSeZfLxDY4PtFaKnPS0mb5xlbGo4BQl1sl7ACtAYbl58FpOSpA/viewform";
-const weekField = "entry.1522618876";
-const ticket = document.querySelector('[data-exit-week]');
-if (ticket && form) {
-  const responder = new URL(form);
-  if (responder.origin !== 'https://docs.google.com' ||
-      !/^\/forms\/(?:u\/\d+\/)?d\/(?:e\/)?[A-Za-z0-9_-]+\/viewform$/.test(responder.pathname)) {
-    throw new Error('Expected a Google Forms responder URL');
-  }
-  if (/^entry\.\d+$/.test(weekField)) {
-    responder.searchParams.set('usp','pp_url');
-    responder.searchParams.set(weekField,ticket.dataset.exitWeek);
-  }
-  const link = ticket.querySelector('a');
-  link.href = responder.href;
-  link.hidden = false;
-  ticket.querySelector('[data-exit-pending]').hidden = true;
-  const source = new URL(responder.href);
-  source.searchParams.set('embedded','true');
-  const frame = document.createElement('iframe');
-  frame.title = 'Вихідний квиток: дослідження №' + ticket.dataset.exitWeek;
-  frame.loading = 'lazy';
-  frame.src = source.href;
-  frame.style.cssText = 'display:block;width:100%;height:790px;border:0;margin-top:12px;background:#fff';
-  ticket.appendChild(frame);
-}
-
 const reportTicket = document.querySelector('main > [data-exit-week]');
 const reportWeek = reportTicket?.dataset.exitWeek;
 if (/^(0[1-9]|1[0-2])$/.test(reportWeek || '')) {
   const main = reportTicket.closest('main');
+  const longLinkLimit = 6400;
+  const responder = 'https://docs.google.com/forms/d/e/1FAIpQLSciQqyKH3CGreUuc2FpAZOkWvMK1GYYESVuZ8BySSpbY2nL5A/viewform';
+  const reportLink = (text = '') => {
+    const url = new URL(responder);
+    url.searchParams.set('usp', 'pp_url');
+    url.searchParams.set('entry.2141156682', reportWeek);
+    if (text) url.searchParams.set('entry.1623374553', text);
+    return url.href;
+  };
   const el = (tag, text, cls) => {
     const node = document.createElement(tag);
     if (text) node.textContent = text;
@@ -49,7 +31,12 @@ if (/^(0[1-9]|1[0-2])$/.test(reportWeek || '')) {
     #fti-report .fti-report-table { overflow-x:auto; margin-bottom:1em; }
     #fti-report table { width:100%; border-collapse:collapse; font-size:.9em; }
     #fti-report th, #fti-report td { border:1px solid #bcc9d7; padding:.3em; }
-    #fti-report .fti-report-actions { display:flex; gap:8px; flex-wrap:wrap; }
+    #fti-report .fti-report-actions { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+    #fti-report .fti-send { display:inline-block; background:#163d82; color:white; border-radius:8px; padding:10px 16px; font-weight:700; text-decoration:none; }
+    #fti-report .fti-send:hover { background:#245bbb; }
+    #fti-report .fti-send[aria-disabled=true] { opacity:.55; cursor:default; }
+    #fti-report .fti-report-fallback[hidden] { display:none!important; }
+    #fti-report textarea { box-sizing:border-box; width:100%; min-height:8em; }
     @media print {
       @page { size:A4; margin:15mm; }
       html.fti-report-print body { margin:0!important; background:white!important; }
@@ -83,9 +70,41 @@ if (/^(0[1-9]|1[0-2])$/.test(reportWeek || '')) {
   const actions = el('div', '', 'fti-report-screen fti-report-actions');
   const printButton = button('Зберегти як PDF');
   const refresh = button('Оновити звіт');
-  actions.append(printButton, refresh);
-  block.append(lead, title, topic, contents, warning, actions);
+  const send = el('a', 'Передати звіт', 'fti-send');
+  send.target = '_blank';
+  send.rel = 'noopener noreferrer';
+  const handoff = el('p', 'У Google Форму буде підставлено номер тижня й текст звіту. Ви самі надішлете відповіді після перегляду. PDF можна зберегти окремо.', 'fti-report-screen');
+  const fallback = el('div', '', 'fti-report-screen fti-report-fallback');
+  const fallbackLabel = el('label', 'Звіт задовгий для автоматичного підставляння. Скопіюйте весь текст і вставте його в поле «Текст звіту дослідження» у формі.');
+  const fallbackText = el('textarea');
+  fallbackText.readOnly = true;
+  fallbackText.id = 'fti-copy-text';
+  fallbackLabel.htmlFor = fallbackText.id;
+  const copy = button('Скопіювати текст звіту');
+  const copyStatus = el('p');
+  copyStatus.setAttribute('role', 'status');
+  fallback.append(fallbackLabel, fallbackText, copy, copyStatus);
+  fallback.hidden = true;
+  actions.append(send, printButton, refresh);
+  block.append(lead, title, topic, contents, warning, actions, handoff, fallback);
   reportTicket.before(block);
+
+  const ticketTitle = reportTicket.querySelector('h2');
+  if (ticketTitle) ticketTitle.textContent = 'Передавання звіту й відгук';
+  const openPreview = button('Відкрити звіт');
+  openPreview.addEventListener('click', () => previewReport());
+  const instructions = el('p', 'Перегляньте звіт і натисніть «Передати звіт». У формі залишиться вибрати реакцію та час. Запитання до авторів або про вступ до ФТІ й побажання можна залишити за бажанням.');
+  reportTicket.replaceChildren(...(ticketTitle ? [ticketTitle] : []), instructions, openPreview);
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(fallbackText.value);
+      copyStatus.textContent = 'Скопійовано. Відкрийте форму й вставте текст у поле звіту.';
+    } catch {
+      fallbackText.focus();
+      fallbackText.select();
+      copyStatus.textContent = 'Текст виділено. Скопіюйте його засобами Вашого пристрою.';
+    }
+  });
 
   const caption = (node) => {
     const section = node.closest('section');
@@ -129,6 +148,21 @@ if (/^(0[1-9]|1[0-2])$/.test(reportWeek || '')) {
     }
     if (!count) contents.append(el('p', 'Звіт поки порожній. Запишіть висновок або виконайте дослідження та натисніть «Оновити звіт».'));
     printButton.disabled = !count;
+    const lines = [...contents.querySelectorAll('h3, h4, p, tr')].map(node =>
+      node.matches('tr') ? [...node.cells].map(cell => cell.textContent.trim()).join(' | ') : node.textContent.trim()
+    );
+    const wholeReport = count ? [topic.textContent, ...lines].join('\n') : '';
+    const href = count ? reportLink(wholeReport) : '';
+    const overLimit = href.length > longLinkLimit;
+    fallback.hidden = !overLimit;
+    if (fallbackText.value !== wholeReport) {
+      fallbackText.value = overLimit ? wholeReport : '';
+      copyStatus.textContent = '';
+    }
+    send.textContent = overLimit ? 'Відкрити форму' : 'Передати звіт';
+    send.setAttribute('aria-disabled', String(!count));
+    if (count) send.href = overLimit ? reportLink() : href;
+    else send.removeAttribute('href');
     return count;
   };
 
@@ -140,6 +174,9 @@ if (/^(0[1-9]|1[0-2])$/.test(reportWeek || '')) {
   };
 
   refresh.addEventListener('click', previewReport);
+  send.addEventListener('click', event => {
+    if (!render()) event.preventDefault();
+  });
   printButton.addEventListener('click', () => {
     if (!render()) return;
     document.documentElement.classList.add('fti-report-print');
@@ -155,7 +192,7 @@ if (/^(0[1-9]|1[0-2])$/.test(reportWeek || '')) {
     old.after(replacement);
     const note = replacement.nextElementSibling;
     if (note?.matches('p.small') && /PDF|друк/i.test(note.textContent)) {
-      note.textContent = 'Звіт формується в браузері з Ваших відповідей і таблиць. Перегляньте його перед збереженням.';
+      note.textContent = 'Перегляньте звіт і збережіть PDF для себе або передайте текст авторам без вкладень.';
     }
   }
 }
