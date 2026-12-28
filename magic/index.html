@@ -34,6 +34,7 @@ header{border-bottom:1px solid #354461;background:#10182bcb}header .nav,footer,m
 <div class="houses" id="houses"></div>
 <button id="start" class="primary wide">Розпочати магічну подорож ✦</button>
 <p class="fine">Без реєстрації · 2–3 хвилини · персональна картка результату</p>
+<p class="fine">Анонімно рахуємо завершені проходження; імена, контакти й відповіді не передаємо.</p>
 </div></section>
 <section id="quiz" hidden aria-labelledby="qtitle">
 <div class="progress-line"><span id="step"></span><span id="step-hint">Обери свій спосіб дії</span></div><div class="progress" role="progressbar" aria-label="Прогрес тесту" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" id="progress"><div id="bar"></div></div>
@@ -92,6 +93,16 @@ const qs=[
 const $=id=>document.getElementById(id);
 let i=0, answers=Array(qs.length).fill(null), result=null, storyFile=null, storyURL=null, cardToken=0;
 const order=['c','s','p','m'];
+const completionEndpoint='https://fti-school-magic-counter.lus0561.chatgpt.site/api/complete';
+let completionEventId=null, completionSent=false;
+function recordCompletion(){
+ if(completionSent || !completionEventId)return;
+ completionSent=true;
+ // A constant bucket: never send the actual answers or house.
+ const body=new URLSearchParams({event:completionEventId,result:new URLSearchParams(location.search).get('analytics_test')==='1'?'diagnostic':'mixed'});
+ const send=()=>fetch(completionEndpoint,{method:'POST',body,mode:'cors',credentials:'omit',keepalive:true,referrerPolicy:'no-referrer'}).then(r=>{if(!r.ok)throw Error('completion');});
+ send().catch(()=>setTimeout(()=>send().catch(()=>{}),1600));
+}
 function esc(s){return String(s).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]))}
 $('houses').innerHTML=order.map(k=>{const d=dirs[k];return '<div class="house"><img src="images/'+d.img+'" alt="" width="120" height="120"><strong>'+d.house+'</strong></div>'}).join('');
 function show(id){for(const section of ['intro','quiz','result']) $(section).hidden=section!==id;window.scrollTo(0,0)}
@@ -117,9 +128,9 @@ function showResult(){
  $('explanation').textContent=explanation;
  $('scores').innerHTML=sorted.map(k=>'<div><div class="score-head"><span>'+dirs[k].house+' — '+dirs[k].name+'</span><span>'+pct(counts[k])+'</span></div><div class="track"><div style="width:'+counts[k]/qs.length*100+'%;background:'+dirs[k].color+'"></div></div></div>').join('');
  $('learn').replaceChildren();for(const k of sorted){const d=dirs[k],a=document.createElement('a');a.href=d.link;a.target='_blank';a.rel='noopener noreferrer';a.textContent=d.house+' → '+d.name+' — сайт кафедри';const span=document.createElement('span');span.textContent='↗';span.setAttribute('aria-hidden','true');a.append(span);$('learn').append(a)}
- $('status').textContent='';show('result');$('result-title').focus({preventScroll:true});startCard();
+ $('status').textContent='';show('result');$('result-title').focus({preventScroll:true});recordCompletion();startCard();
 }
-function begin(){clearCard();answers=Array(qs.length).fill(null);i=0;render()}
+function begin(){clearCard();answers=Array(qs.length).fill(null);i=0;completionSent=false;try{completionEventId=crypto.randomUUID()}catch(e){completionEventId=null}render()}
 $('start').onclick=begin;$('restart').onclick=begin;$('edit-last').onclick=()=>{clearCard();i=qs.length-1;answers[i]=null;render()};
 $('prev').onclick=()=>{if(i>0){i--;render()}else show('intro')};
 $('next').onclick=()=>{if(answers[i]===null)return;if(i<qs.length-1){i++;render()}else showResult()};
