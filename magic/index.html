@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10172d">
+<meta name="description" content="Вісім магічних ситуацій — чотири наукові напрями Фізтеху. Дізнайся, який із них найближчий тобі!">
+<meta property="og:title" content="Розподільчий Капелюх Фізтеху">
+<meta property="og:description" content="Дізнайся, який магічний факультет Фізтеху обрав би тебе. 8 ситуацій, 4 напрями, твій вектор майбутнього.">
+<meta property="og:image" content="https://lusbul.github.io/fti_abit/magic/images/01.jpg">
+<meta property="og:url" content="https://lusbul.github.io/fti_abit/magic/">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://lusbul.github.io/fti_abit/magic/">
+<link rel="icon" href="../images/logo.jpg">
+<title>Розподільчий Капелюх Фізтеху | Вектор майбутнього</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1225;--panel:#17223b;--border:#354461;--text:#f5f1e7;--muted:#b9c3d5;--gold:#e2be78;--blue:#a9c8ff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 70% 0,#243957 0,transparent 47%),var(--bg);color:var(--text);font:16px/1.55 "Segoe UI",Arial,sans-serif;min-height:100vh}a{color:var(--blue);text-underline-offset:4px}button,a{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #f7d68f;outline-offset:4px}button:disabled{opacity:.45;cursor:not-allowed}[hidden]{display:none!important}img{display:block;width:100%;height:auto}h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.14;margin:0 0 .5em;font-weight:700}h1{font-size:clamp(2.1rem,6vw,4rem);letter-spacing:-.04em}h2{font-size:clamp(1.65rem,5vw,2.6rem)}h3{font-size:1.2rem}p{margin:.5em 0 1em}.muted{color:var(--muted)}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+header{border-bottom:1px solid #354461;background:#10182bcb}header .nav,footer,main{width:min(100%,850px);margin:auto;padding:16px 20px}.nav{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:10px;color:var(--text);font-size:.95rem;font-weight:700;text-decoration:none}.brand img{width:40px;height:40px;border-radius:50%;object-fit:cover}.backlink{font-size:.88rem;color:var(--gold)}main{padding-top:26px;padding-bottom:36px}.intro,.panel{border:1px solid var(--border);border-radius:20px;overflow:hidden;background:#142039;box-shadow:0 16px 55px #0005}.intro-cover{position:relative;min-height:224px;aspect-ratio:16/8;display:flex;align-items:end;padding:28px;background:linear-gradient(0deg,#142039 0%,#14203930 72%),url("images/01.jpg") center/cover}.intro-copy{padding:0 28px 26px}.intro-cover h1{margin:0;max-width:680px;text-shadow:0 2px 10px #000}.eyebrow{font-size:.78rem;color:var(--gold);letter-spacing:.09em;font-weight:700;text-transform:uppercase}.intro-copy>p{font-size:1.07rem;color:var(--muted)}.houses{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0}.house{border:1px solid #3b4b65;border-radius:12px;text-align:center;padding:8px 6px 12px;background:#0d172a}.house img{aspect-ratio:1;object-fit:cover;border-radius:9px}.house strong{display:block;font-size:.95rem;color:var(--gold);margin:7px 0 2px}.house span{display:block;font-size:.76rem;color:var(--muted);line-height:1.3}.primary,.secondary{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;min-height:48px;padding:12px 18px;text-decoration:none;font-weight:700;text-align:center;line-height:1.25}.primary{background:var(--gold);color:#142039}.primary:hover{background:#f7d792}.secondary{background:#233352;color:var(--text);border:1px solid #485b79}.secondary:hover{background:#33486c}.wide{width:100%}.fine{font-size:.82rem;color:var(--muted);margin:12px 0 0}
+.progress-line{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:.9rem;color:var(--muted);margin:0 0 8px}.progress{width:100%;height:6px;border-radius:20px;background:#344260;overflow:hidden;margin-bottom:16px}.progress>div{height:100%;background:var(--gold);transition:width .2s ease}.scene{aspect-ratio:16/7;object-fit:cover;object-position:center}.question-copy{padding:22px 26px 24px}.scenario{font-size:1.04rem;color:#dce3f0;margin-bottom:17px}.choices{display:grid;gap:10px}.choice{display:flex;align-items:center;gap:12px;text-align:left;background:#202e48;color:var(--text);border:1px solid #465674;border-radius:12px;padding:12px 14px;min-height:56px;font-size:1rem;line-height:1.4;transition:background .15s,border .15s}.choice:hover{background:#2d405d;border-color:#a6b7d2}.choice[aria-pressed="true"]{background:#3a3c47;border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}.letter{font-weight:700;color:var(--gold);font-size:.85rem;border:1px solid #7a6d58;border-radius:50%;width:29px;height:29px;flex:0 0 29px;display:grid;place-items:center}.actions{display:flex;gap:12px;justify-content:space-between;margin:20px 0 0}.actions button:last-child{margin-left:auto}
+.result{padding:26px}.result-head{text-align:center}.result-emblems{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:8px 0 16px}.result-emblems img{width:min(36%,180px);aspect-ratio:1;border-radius:15px;border:1px solid #4c5a73}.result-head .eyebrow{margin-bottom:8px}.result-head h2{color:var(--gold)}.result-direction{font-size:1.2rem;font-weight:700}.result-explain{color:#dce3f0;text-align:left;margin:16px 0 20px}.scores{display:grid;gap:10px;margin:22px 0}.score-head{display:flex;justify-content:space-between;gap:8px;font-size:.9rem;font-weight:600}.track{height:9px;background:#344260;border-radius:16px;overflow:hidden;margin-top:5px}.track div{height:100%;border-radius:16px}.learn{display:grid;gap:10px;margin:20px 0}.learn a{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid #465674;background:#202e48;border-radius:10px;padding:12px;color:var(--text);text-decoration:none}.result-buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.result-buttons .full{grid-column:1/-1}#status{min-height:1.4em;margin:10px 0 0;color:var(--gold);font-size:.9rem}.download-preview{margin-top:15px;max-width:240px;border-radius:10px;border:1px solid var(--border);margin-inline:auto}footer{text-align:center;border-top:1px solid var(--border);font-size:.84rem;color:var(--muted)}footer a{color:var(--gold)}.note{font-size:.8rem;color:var(--muted);margin-top:20px}
+@media(max-width:530px){header .nav,main,footer{padding-left:12px;padding-right:12px}.nav{gap:6px}.brand img{width:34px;height:34px}.intro-cover{padding:16px;min-height:205px}.intro-copy,.question-copy,.result{padding:16px}.houses{grid-template-columns:repeat(2,1fr);gap:8px}.house img{width:80px;margin:auto}.house{display:flex;align-items:center;flex-direction:column}.house strong{font-size:.92rem}.scene{aspect-ratio:16/7}.choice{padding:10px;gap:10px;font-size:.96rem}.result-buttons{grid-template-columns:1fr}.result-buttons .full{grid-column:auto}.actions .primary{flex:1}.result-emblems img{width:min(42%,135px)}main{padding-top:14px}.primary,.secondary{padding:12px 13px}.scenario{margin-bottom:12px}.progress-line{font-size:.8rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.progress>div,.choice{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="nav"><a class="brand" href="../"><img src="../images/fti-cat-avatar.png" alt="">ФТІ-школа</a><a class="backlink" href="../">← Вектор майбутнього</a></div></header>
+<main>
+<section id="intro" class="intro" aria-labelledby="title">
+<div class="intro-cover"><div><p class="eyebrow">Вектор майбутнього</p><h1 id="title">Розподільчий Капелюх Фізтеху</h1></div></div>
+<div class="intro-copy">
+<p>У Гоґвортсі обирають факультет. У Фізтеху — вектор майбутнього.</p>
+<p>Вісім ситуацій, у яких магія зустрічається з наукою. Обирай той спосіб дії, який найближчий саме тобі. Тут немає правильних чи неправильних відповідей.</p>
+<div class="houses" id="houses"></div>
+<button id="start" class="primary wide">Розпочати магічну подорож ✦</button>
+<p class="fine">Без реєстрації · 2–3 хвилини · персональна картка результату</p>
+</div></section>
+<section id="quiz" hidden aria-labelledby="qtitle">
+<div class="progress-line"><span id="step"></span><span>Обери свій спосіб дії</span></div><div class="progress" role="progressbar" aria-label="Прогрес тесту" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" id="progress"><div id="bar"></div></div>
+<div class="panel"><img id="scene" class="scene" alt="" width="768" height="336" fetchpriority="high"><div class="question-copy"><h2 id="qtitle" tabindex="-1"></h2><p id="scenario" class="scenario"></p><div id="choices" class="choices" role="group" aria-label="Варіанти дій"></div>
+<div class="actions"><button id="prev" class="secondary">← Назад</button><button id="next" class="primary" disabled>Далі →</button></div></div></div>
+</section>
+<section id="result" class="panel result" hidden aria-labelledby="result-title">
+<div class="result-head"><p class="eyebrow">Твій вектор майбутнього</p><div class="result-emblems" id="emblems"></div><h2 id="result-title" tabindex="-1"></h2><p id="result-direction" class="result-direction"></p></div>
+<div id="explanation" class="result-explain"></div>
+<div class="scores" id="scores"></div>
+<h3>Від магії до справжньої науки</h3><div class="learn" id="learn"></div>
+<div class="result-buttons">
+<button id="download" class="primary full">Зберегти картку для Stories</button>
+<button id="share" class="secondary">Поділитися карткою</button>
+<button id="copy" class="secondary">Скопіювати посилання</button>
+<a class="secondary" href="../">До досліджень ФТІ-школи</a>
+<button id="restart" class="secondary">Пройти ще раз</button>
+</div>
+<p role="status" id="status"></p><img class="download-preview" id="preview" alt="Готова картка результату" hidden>
+<p class="note">Це ігровий профорієнтаційний тест, а не професійна діагностика здібностей. Факультети — творчі метафори; результат відображає лише твої вибори у восьми ситуаціях.</p>
+</section>
+<noscript>Для проходження тесту потрібно увімкнути JavaScript.</noscript>
+</main>
+<footer><a href="../">Вектор майбутнього</a> · <a href="https://ipt.kpi.ua/">НН ФТІ КПІ ім. Ігоря Сікорського</a> · <a href="https://t.me/iptschool">ФТІ-школа</a><p>Неофіційна тематична освітня гра, натхнена світом Гаррі Поттера.</p></footer>
+<script>
+'use strict';
+const url='https://lusbul.github.io/fti_abit/magic/';
+const dirs={
+p:{house:'Ґрифіндор',name:'Прикладна фізика',color:'#ed7474',img:'lion.jpg',desc:'Тебе захоплює можливість перевірити ідею експериментом. Ти обираєш дослідження фізичних явищ, нових матеріалів і технологій.',talent:'Експериментувати та створювати технології',link:'https://apd.ipt.kpi.ua/'},
+m:{house:'Рейвенклов',name:'Прикладна математика',color:'#91b7ff',img:'eagle.jpg',desc:'Ти бачиш закономірності там, де інші бачать хаос. Тобі близькі математичні моделі, алгоритми та нестандартні рішення.',talent:'Моделювати складні процеси',link:'https://mmda.ipt.kpi.ua/'},
+c:{house:'Слизерин',name:'Криптографія',color:'#68d1ad',img:'serpent.jpg',desc:'Ти прагнеш розгадувати загадки, бачити приховані зв’язки та мислити наперед. Тобі цікаво створювати надійні методи захисту інформації.',talent:'Розгадувати шифри та захищати таємниці',link:'https://mmis.ipt.kpi.ua/'},
+s:{house:'Гафелпаф',name:'Кібербезпека',color:'#f1c66c',img:'badger.jpg',desc:'Ти обираєш захист, надійність і відповідальність. Тобі близькі пошук слабких місць, безпека систем і захист людей у цифровому світі.',talent:'Захищати цифровий світ',link:'https://is.ipt.kpi.ua/'}
+};
+const qs=[
+{title:'Замок залишився без світла',scene:'У Гоґвортсі зникло світло. Магічна енергетична система перестала працювати. Що ти зробиш?',alt:'Замок без освітлення, біля входу горять свічки',a:[['p','Досліджу джерела енергії та спробую відновити освітлення.'],['m','Розрахую, як найкраще розподілити залишки енергії.'],['c','Перевірю, чи не підмінили команди керування системою.'],['s','Створю захист від повторного втручання в систему.']]},
+{title:'Таємниче послання',scene:'Ти знаходиш старовинний пергамент із загадковими символами. Ніхто не знає, що вони означають.',alt:'Пергамент із зашифрованими символами',a:[['m','Шукатиму закономірності у послідовностях символів.'],['c','Спробую розгадати шифр і прочитати повідомлення.'],['s','Перевірю походження послання та можливі загрози.'],['p','Досліджу матеріал пергаменту й приховані зображення.']]},
+{title:'Летючий транспорт',scene:'Тобі доручили вдосконалити літаючий транспорт, який має доставляти вантажі у важкодоступні місця.',alt:'Літаючий транспорт над долиною біля замку',a:[['s','Захищу систему керування від стороннього втручання.'],['p','Удосконалю конструкцію, щоб транспорт літав стабільніше.'],['m','Розроблю алгоритм пошуку найкращого маршруту.'],['c','Забезпечу конфіденційність передавання координат.']]},
+{title:'Магічна бібліотека',scene:'У бібліотеці мільйони книг. Деякі з них містять небезпечні знання, а потрібну інформацію знайти дуже складно.',alt:'Величезна зачарована бібліотека з летючими книгами',a:[['c','Створю систему шифрування секретних рукописів.'],['m','Розроблю швидкий алгоритм пошуку потрібних книг.'],['p','Винайду пристрій для читання невидимих написів.'],['s','Організую безпечний доступ до різних розділів бібліотеки.']]},
+{title:'Незвичайний кристал',scene:'У лабораторії знайшли кристал, який реагує на навколишнє середовище та змінює свої властивості.',alt:'Синій кристал у магічній науковій лабораторії',a:[['p','Проведу експерименти й досліджу його властивості.'],['c','Знайду спосіб використовувати його для захисту повідомлень.'],['s','Перевірю, чи безпечно інтегрувати його в наявні системи.'],['m','Створю математичну модель його поведінки.']]},
+{title:'Турнір чарівників',scene:'Твоя команда має пройти лабіринт із рухомими стінами, загадками та пастками. Яку роль ти обереш?',alt:'Вид зверху на магічний лабіринт',a:[['s','Захищатиму команду від підступних пасток.'],['c','Розшифровуватиму підказки та приховані повідомлення.'],['p','Досліджуватиму механізми руху стін і перешкод.'],['m','Розраховуватиму оптимальний маршрут команди.']]},
+{title:'Магічне місто майбутнього',scene:'Тебе запросили до команди, яка створює розумне місто, де технології працюють майже як магія. За що ти відповідатимеш?',alt:'Футуристичне магічне місто та енергетична інфраструктура',a:[['m','За моделювання транспорту та міських процесів.'],['s','За безпеку цифрової інфраструктури міста.'],['c','За конфіденційність обміну даними між пристроями.'],['p','За нові матеріали та ефективні джерела енергії.']]},
+{title:'Власний магічний винахід',scene:'Ти отримуєш власну лабораторію, необмежені ресурси та рік на створення одного винаходу. Що обереш?',alt:'Лабораторія винахідника з прикладами прототипів і кресленнями',a:[['s','Систему, яка захищає людей від цифрових загроз.'],['p','Пристрій, що використовує нові фізичні явища.'],['m','Алгоритм, що розв’язує надзвичайно складні задачі.'],['c','Новий метод захисту секретної інформації.']]}
+];
+const $=id=>document.getElementById(id);
+let i=0, answers=Array(qs.length).fill(null), result=null;
+const order=Object.keys(dirs);
+function esc(s){return String(s).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]))}
+$('houses').innerHTML=order.map(k=>{const d=dirs[k];return '<div class="house"><img src="images/'+d.img+'" alt="" width="120" height="120"><strong>'+d.house+'</strong><span>'+d.name+'</span></div>'}).join('');
+function show(id){for(const section of ['intro','quiz','result']) $(section).hidden=section!==id;window.scrollTo(0,0)}
+function render(){
+  const q=qs[i];show('quiz');$('step').textContent='Ситуація '+(i+1)+' з '+qs.length;$('progress').setAttribute('aria-valuenow',i+1);$('bar').style.width=((i+1)/qs.length*100)+'%';$('qtitle').textContent=q.title;$('scenario').textContent=q.scene;$('scene').src='images/'+String(i+1).padStart(2,'0')+'.jpg';$('scene').alt=q.alt;
+  $('choices').replaceChildren();q.a.forEach((a,j)=>{const b=document.createElement('button');b.type='button';b.className='choice';b.setAttribute('aria-pressed',String(answers[i]===j));b.innerHTML='<span class="letter" aria-hidden="true">'+['А','Б','В','Г'][j]+'</span><span>'+esc(a[1])+'</span>';b.addEventListener('click',()=>{answers[i]=j;[...$('choices').children].forEach((x,k)=>x.setAttribute('aria-pressed',String(k===j)));$('next').disabled=false});$('choices').append(b)});
+  $('prev').textContent=i===0?'← До початку':'← Назад';$('next').textContent=i===qs.length-1?'Мій результат ✦':'Далі →';$('next').disabled=answers[i]===null;$('qtitle').focus({preventScroll:true});
+  if(i<qs.length-1){const preload=new Image();preload.src='images/'+String(i+2).padStart(2,'0')+'.jpg'}
+}
+function tally(){
+ const counts=Object.fromEntries(order.map(k=>[k,0]));answers.forEach((a,j)=>{if(a!==null)counts[qs[j].a[a][0]]++});
+ const sorted=[...order].sort((a,b)=>counts[b]-counts[a]); const winners=sorted.filter(k=>counts[k]===counts[sorted[0]]);
+ return {counts,sorted,winners};
+}
+function pct(n){return String(n/qs.length*100).replace('.',',')+'%'}
+function showResult(){
+ result=tally();const {counts,sorted,winners}=result, single=winners.length===1,d=dirs[winners[0]], second=dirs[sorted[1]];
+ $('emblems').innerHTML=winners.map(k=>'<img src="images/'+dirs[k].img+'" alt="Емблема '+dirs[k].house+'">').join('');
+ $('result-title').textContent=single?d.house:'Поєднаний вектор';$('result-direction').textContent=single?d.name:winners.map(k=>dirs[k].name).join(' · ');
+ let explanation=single?d.desc+' Твоя магічна суперсила — '+d.talent.toLowerCase()+'.': 'Капелюх вагається між '+winners.map(k=>dirs[k].house).join(', ')+'. Твої відповіді однаково близькі до цих напрямів. На Фізтеху їх можна поєднувати.';
+ if(single&&counts[sorted[1]]>0){const runners=sorted.filter(k=>counts[k]===counts[sorted[1]]);explanation+=' Також тобі близькі: '+runners.map(k=>dirs[k].name.toLowerCase()).join(', ')+'.';}
+ $('explanation').textContent=explanation;
+ $('scores').innerHTML=sorted.map(k=>'<div><div class="score-head"><span>'+dirs[k].name+'</span><span>'+pct(counts[k])+'</span></div><div class="track"><div style="width:'+counts[k]/qs.length*100+'%;background:'+dirs[k].color+'"></div></div></div>').join('');
+ $('learn').replaceChildren();for(const k of sorted){const d=dirs[k],a=document.createElement('a');a.href=d.link;a.target='_blank';a.rel='noopener noreferrer';a.textContent=d.name+' — сайт кафедри';const span=document.createElement('span');span.textContent='↗';span.setAttribute('aria-hidden','true');a.append(span);$('learn').append(a)}
+ $('status').textContent='';$('preview').hidden=true;show('result');$('result-title').focus({preventScroll:true});
+}
+function begin(){answers=Array(qs.length).fill(null);i=0;render()}
+$('start').onclick=begin;$('restart').onclick=begin;
+$('prev').onclick=()=>{if(i>0){i--;render()}else show('intro')};
+$('next').onclick=()=>{if(answers[i]===null)return;if(i<qs.length-1){i++;render()}else showResult()};
+function lines(ctx,s,x,y,max,lh){let line='';for(const word of s.split(' ')){const test=line?line+' '+word:word;if(line&&ctx.measureText(test).width>max){ctx.fillText(line,x,y);y+=lh;line=word}else line=test}if(line){ctx.fillText(line,x,y);y+=lh}return y}
+function loadImg(src){return new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=reject;img.src=src})}
+async function cardBlob(){
+ const {counts,sorted,winners}=result,c=document.createElement('canvas');c.width=1080;c.height=1920;const ctx=c.getContext('2d'),single=winners.length===1,d=dirs[winners[0]];
+ const bg=ctx.createLinearGradient(0,0,1080,1920);bg.addColorStop(0,'#24395e');bg.addColorStop(.55,'#0e192d');bg.addColorStop(1,'#10172d');ctx.fillStyle=bg;ctx.fillRect(0,0,1080,1920);
+ ctx.strokeStyle='#e2be78';ctx.lineWidth=3;ctx.strokeRect(36,36,1008,1848);ctx.strokeStyle='#866c42';ctx.lineWidth=1;ctx.strokeRect(48,48,984,1824);
+ ctx.fillStyle='#e2be78';ctx.font='bold 33px Arial';ctx.textAlign='center';ctx.fillText('ФТІ-ШКОЛА · ВЕКТОР МАЙБУТНЬОГО',540,145);
+ ctx.fillStyle='#f5f1e7';ctx.font='bold 53px Georgia';ctx.fillText('Розподільчий Капелюх',540,238);ctx.fillText('Фізтеху',540,302);
+ const imgs=await Promise.all(winners.map(k=>loadImg('images/'+dirs[k].img)));
+ const size=winners.length===1?360:winners.length===2?290:215,gap=14,total=size*imgs.length+gap*(imgs.length-1);imgs.forEach((img,j)=>{const x=(1080-total)/2+j*(size+gap),y=370+(360-size)/2;ctx.drawImage(img,x,y,size,size)});
+ ctx.fillStyle='#e2be78';ctx.font='bold 68px Georgia';ctx.fillText(single?d.house:'Поєднаний вектор',540,815);
+ ctx.fillStyle='#f5f1e7';ctx.font='bold 38px Arial';let y=lines(ctx,single?d.name:winners.map(k=>dirs[k].name).join(' · '),540,885,900,48);
+ ctx.fillStyle='#dce3f0';ctx.font='34px Arial';y=lines(ctx,single?d.talent:'Поєдную наукові напрями та способи мислення',540,y+28,890,44);
+ y=Math.max(1070,y+60);ctx.textAlign='left';for(const k of sorted){const label=dirs[k].name;ctx.font='bold 32px Arial';ctx.fillStyle='#f5f1e7';ctx.fillText(label,96,y);ctx.textAlign='right';ctx.fillText(pct(counts[k]),984,y);ctx.textAlign='left';ctx.fillStyle='#354461';ctx.fillRect(96,y+18,888,15);ctx.fillStyle=dirs[k].color;ctx.fillRect(96,y+18,888*counts[k]/qs.length,15);y+=112}
+ ctx.textAlign='center';ctx.fillStyle='#e2be78';ctx.font='bold 37px Arial';ctx.fillText('А який факультет твій?',540,1694);ctx.font='30px Arial';ctx.fillStyle='#e3e8fa';ctx.fillText('lusbul.github.io/fti_abit/magic/',540,1752);
+ ctx.font='26px Arial';ctx.fillStyle='#b9c3d5';ctx.fillText('8 ситуацій · 4 напрями ФТІ',540,1810);
+ return new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(Error('canvas')),'image/png'));
+}
+async function saveCard(){const b=await cardBlob();const object=URL.createObjectURL(b),a=document.createElement('a');a.href=object;a.download='Мій-вектор-ФТІ.png';document.body.append(a);a.click();a.remove();$('preview').src=object;$('preview').hidden=false;$('status').textContent='Картка готова. Її можна додати до Stories з галереї.';setTimeout(()=>URL.revokeObjectURL(object),120000)}
+$('download').onclick=async()=>{try{await saveCard()}catch(e){$('status').textContent='Не вдалося зберегти картку. Спробуй ще раз.'}};
+$('share').onclick=async()=>{try{const blob=await cardBlob(),file=new File([blob],'FTI-vector.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Мій вектор майбутнього',text:'А який факультет твій? '+url});$('status').textContent=''}else await saveCard()}catch(e){if(e.name!=='AbortError')$('status').textContent='Спробуй кнопку «Зберегти картку для Stories».'}};
+$('copy').onclick=async()=>{try{if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(url);else{const t=document.createElement('textarea');t.value=url;document.body.append(t);t.select();if(!document.execCommand('copy'))throw Error('copy');t.remove()}$('status').textContent='Посилання скопійовано.'}catch(e){$('status').textContent=url}};
+</script>
+</body></html>
